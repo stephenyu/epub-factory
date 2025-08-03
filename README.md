@@ -11,6 +11,7 @@ A **highly optimized** Docker-based API service that converts zip files containi
 - [Prerequisites](#prerequisites)
 - [Quick Start](#quick-start)
 - [Project Structure](#project-structure)
+- [API Specification](#-api-specification)
 - [Usage](#usage)
 - [Configuration](#configuration)
 - [Testing](#testing)
