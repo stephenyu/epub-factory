@@ -1,0 +1,263 @@
+/* Kindle Newspaper CSS - Optimized for E-ink displays */
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14pt;
+    line-height: 1.6;
+    color: #000000;
+    background-color: #ffffff;
+    max-width: 100%;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Typography hierarchy */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: bold;
+    margin-bottom: 0.5em;
+    line-height: 1.2;
+    color: #000000;
+}
+
+/* Header styles */
+.newspaper-header {
+    text-align: center;
+    border-bottom: 3px solid #000000;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+}
+
+.masthead {
+    font-size: 28pt;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #666666;
+    padding-bottom: 10px;
+}
+
+.publication-date {
+    font-size: 16pt;
+    font-style: italic;
+    margin-bottom: 5px;
+    color: #333333;
+}
+
+.edition {
+    font-size: 12pt;
+    color: #666666;
+}
+
+/* Table of Contents / Navigation */
+.table-of-contents {
+    background-color: #f5f5f5;
+    border: 2px solid #000000;
+    padding: 20px;
+    margin-bottom: 30px;
+    page-break-inside: avoid;
+}
+
+.table-of-contents h2 {
+    font-size: 18pt;
+    margin-bottom: 15px;
+    text-align: center;
+    border-bottom: 1px solid #666666;
+    padding-bottom: 10px;
+}
+
+.table-of-contents ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.table-of-contents li {
+    margin-bottom: 8px;
+    font-size: 14pt;
+}
+
+.table-of-contents a {
+    color: #000000;
+    text-decoration: none;
+    font-weight: bold;
+    display: block;
+    padding: 8px 0;
+    border-bottom: 1px dotted #cccccc;
+}
+
+.table-of-contents a:hover {
+    background-color: #eeeeee;
+}
+
+/* Section styles */
+.newspaper-section {
+    margin-bottom: 40px;
+    page-break-before: auto;
+}
+
+.section-header {
+    font-size: 22pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-bottom: 3px solid #000000;
+    border-top: 1px solid #666666;
+    padding: 15px 0 10px 0;
+    margin-bottom: 25px;
+    text-align: center;
+    background-color: #f9f9f9;
+}
+
+/* Article styles */
+.news-article {
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #cccccc;
+    page-break-inside: avoid;
+}
+
+.article-headline {
+    font-size: 18pt;
+    font-weight: bold;
+    margin-bottom: 10px;
+    line-height: 1.3;
+    color: #000000;
+}
+
+.byline {
+    font-size: 11pt;
+    font-style: italic;
+    color: #666666;
+    margin-bottom: 15px;
+    border-left: 3px solid #cccccc;
+    padding-left: 10px;
+}
+
+.article-content {
+    font-size: 14pt;
+    line-height: 1.6;
+    color: #000000;
+}
+
+.article-content p {
+    margin-bottom: 15px;
+    text-align: justify;
+    text-indent: 20px;
+}
+
+.article-content p:first-child {
+    text-indent: 0;
+    font-weight: 500;
+}
+
+/* Footer styles */
+.newspaper-footer {
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 2px solid #000000;
+    text-align: center;
+    font-size: 10pt;
+    color: #666666;
+}
+
+.newspaper-footer p {
+    margin-bottom: 5px;
+}
+
+/* Kindle-specific optimizations */
+@media screen and (max-width: 768px) {
+    body {
+        padding: 15px;
+        font-size: 13pt;
+    }
+    
+    .masthead {
+        font-size: 24pt;
+    }
+    
+    .section-header {
+        font-size: 20pt;
+    }
+    
+    .article-headline {
+        font-size: 16pt;
+    }
+}
+
+/* Print and e-reader optimizations */
+@media print, @media screen and (monochrome) {
+    body {
+        background-color: white;
+    }
+    
+    .table-of-contents {
+        background-color: white;
+        border: 2px solid black;
+    }
+    
+    .section-header {
+        background-color: white;
+    }
+}
+
+/* Page break control for better reading experience */
+.newspaper-section {
+    page-break-after: avoid;
+}
+
+.news-article {
+    page-break-inside: avoid;
+    orphans: 3;
+    widows: 3;
+}
+
+/* Ensure good contrast for e-ink displays */
+a {
+    color: #000000;
+    text-decoration: underline;
+}
+
+/* Remove any potential background images or colors that don't work well on e-ink */
+img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #cccccc;
+    margin: 10px 0;
+}
+
+/* Ensure readability on all devices */
+.readable-text {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14pt;
+    line-height: 1.6;
+    color: #000000;
+}
+
+/* Special styling for emphasis while maintaining e-ink compatibility */
+strong, b {
+    font-weight: bold;
+    color: #000000;
+}
+
+em, i {
+    font-style: italic;
+    color: #000000;
+}
+
+/* Clean list styling */
+ul, ol {
+    margin-left: 20px;
+    margin-bottom: 15px;
+}
+
+li {
+    margin-bottom: 5px;
+    line-height: 1.5;
+}
