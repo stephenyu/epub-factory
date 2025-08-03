@@ -136,6 +136,68 @@ kindle-newspaper/
 └── test-output/                   # API test artifacts
 ```
 
+## 📋 API Specification
+
+### Overview
+
+This service provides a REST API with two endpoints for EPUB newspaper generation:
+
+| Endpoint | Method | Purpose | Content-Type |
+|----------|--------|---------|--------------|
+| `/health` | GET | Service health check | `application/json` |
+| `/convert` | POST | Convert ZIP to EPUB | `multipart/form-data` |
+
+### `/convert` Endpoint Specification
+
+**Complete Request Format**:
+```http
+POST /convert HTTP/1.1
+Host: localhost:5000
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary...
+Content-Length: [file_size]
+
+------WebKitFormBoundary...
+Content-Disposition: form-data; name="file"; filename="newspaper.zip"
+Content-Type: application/zip
+
+[ZIP file binary data]
+------WebKitFormBoundary...--
+```
+
+**Required ZIP Structure**:
+```
+newspaper.zip
+├── newspaper.html    # Main HTML content (required)
+└── newspaper.css     # Stylesheet (required)
+```
+
+**Validation Rules**:
+- ✅ File must be ZIP format with `.zip` extension
+- ✅ ZIP must contain exactly `newspaper.html` and `newspaper.css`
+- ✅ Files can be in subdirectories (will be found recursively)
+- ✅ Maximum upload size: 50MB
+- ✅ Form field name must be exactly `file`
+
+**Response Formats**:
+
+*Success (200 OK)*:
+```http
+HTTP/1.1 200 OK
+Content-Type: application/epub+zip
+Content-Disposition: attachment; filename="HelloWorldDaily_20240115_143022.epub"
+Content-Length: [epub_size]
+
+[EPUB binary data]
+```
+
+*Error Responses*:
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{"error": "No file provided"}
+```
+
 ## 🔨 Usage
 
 ### API Service Management
@@ -181,14 +243,49 @@ Response:
 
 #### Convert Newspaper
 
-Upload a zip file containing `newspaper.html` and `newspaper.css`:
+**Endpoint**: `POST /convert`
 
+**Payload Requirements**:
+- **Content-Type**: `multipart/form-data`
+- **Form Field**: `file` (required)
+- **File Type**: ZIP archive (`.zip` extension required)
+- **Max File Size**: 50MB
+- **ZIP Contents**: Must contain exactly these files:
+  - `newspaper.html` - Main newspaper HTML content
+  - `newspaper.css` - Stylesheet for the newspaper
+
+**Request Example**:
 ```bash
 # Convert zip file to EPUB
 curl -X POST \
+  -H "Content-Type: multipart/form-data" \
   -F 'file=@your-newspaper.zip' \
   http://localhost:5000/convert \
   -o newspaper.epub
+```
+
+**Success Response**:
+- **Status Code**: `200 OK`
+- **Content-Type**: `application/epub+zip`
+- **Body**: Binary EPUB file download
+- **Filename**: `HelloWorldDaily_YYYYMMDD_HHMMSS.epub`
+
+**Error Responses**:
+```json
+// 400 Bad Request - Missing file
+{"error": "No file provided"}
+
+// 400 Bad Request - Invalid file type  
+{"error": "Invalid file type. Only ZIP files are allowed."}
+
+// 400 Bad Request - Missing required files in ZIP
+{"error": "Zip file must contain newspaper.html and newspaper.css"}
+
+// 413 Request Entity Too Large
+{"error": "File too large. Maximum size is 50MB."}
+
+// 500 Internal Server Error
+{"error": "Conversion failed: [specific error message]"}
 ```
 
 ### Service Management
@@ -258,15 +355,40 @@ Your `newspaper.css` should:
 
 ### n8n Integration
 
-Use these settings in your n8n HTTP Request node:
+Configure your n8n HTTP Request node with these exact settings:
 
-```
-Method: POST
-URL: http://your-service:5000/convert
-Headers: Content-Type: multipart/form-data
-Body: Form Data
-- Key: file
-- Value: [Your zip file]
+**Method**: `POST`  
+**URL**: `http://your-service:5000/convert`  
+**Authentication**: None  
+**Headers**: Leave empty (automatically set)  
+**Body**: Form Data  
+**Form Fields**:
+- **Key**: `file` (exactly this name)
+- **Type**: File  
+- **Value**: Your ZIP file containing `newspaper.html` and `newspaper.css`
+
+**Response Handling**:
+- **Success**: HTTP 200 with EPUB file binary data
+- **Error**: HTTP 4xx/5xx with JSON error message
+- **Content-Type**: `application/epub+zip` on success
+
+**Example n8n Workflow**:
+```json
+{
+  "method": "POST",
+  "url": "http://your-service:5000/convert",
+  "body": {
+    "formData": {
+      "file": "{{ $binary.data }}"
+    }
+  },
+  "options": {
+    "response": {
+      "fullResponse": false,
+      "responseFormat": "file"
+    }
+  }
+}
 ```
 
 ## 🧪 Testing
